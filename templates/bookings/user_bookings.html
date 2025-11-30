@@ -1,0 +1,57 @@
+{% extends 'mainpart/base.html' %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">My Bookings</h2>
+
+    {% if bookings %}
+    <div class="table-responsive shadow-sm rounded">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Destination</th>
+                    <th>Date</th>
+                    <th>Number of People</th>
+                    <th>Total Price</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>
+                        <a href="{% url 'destination_detail' booking.destination.pk %}" class="fw-bold text-decoration-none">
+                            {{ booking.destination.title }}
+                        </a>
+                    </td>
+                    <td>{{ booking.start_date }}</td>
+                    <td>{{ booking.number_of_people }}</td>
+                    <td class="fw-bold text-success">{{ booking.total_price }} ₮</td>
+                    <td>
+                        {% if booking.status == 'pending' %}
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        {% elif booking.status == 'confirmed' %}
+                            <span class="badge bg-success">Confirmed</span>
+                        {% else %}
+                            <span class="badge bg-danger">Cancelled</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-secondary" disabled>Cancel</button>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="alert alert-warning p-5 text-center">
+        <h4>You have not made any bookings yet.</h4>
+        <a href="{% url 'destination_list' %}" class="btn btn-primary mt-3">Choose a Tour</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

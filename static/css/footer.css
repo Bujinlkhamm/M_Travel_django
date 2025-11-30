@@ -1,0 +1,26 @@
+footer {
+    background: var(--primary-green);
+    color: var(--accent-beige);
+    padding: 40px 0;
+    margin-top: 40px
+}
+
+footer a {
+    color: inherit
+}
+
+.footer-cols {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap
+}
+
+.footer-col h5 {
+    margin: 0 0 12px;
+    font-weight: 700
+}
+
+.small {
+    font-size: .9rem;
+    opacity: .95
+}

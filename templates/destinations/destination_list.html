@@ -1,0 +1,81 @@
+{% extends 'mainpart/base.html' %}
+
+{% block title %}Destinations{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">Filter</div>
+                <div class="card-body">
+                    <form method="get">
+                        <input type="text" name="q" class="form-control mb-3" placeholder="Search..." value="{{ request.GET.q }}">
+                        <h6>Category</h6>
+                        <ul class="list-group mb-3">
+                            <li class="list-group-item">
+                                <a href="{% url 'destination_list' %}" class="text-decoration-none">All</a>
+                            </li>
+                            {% for cat in categories %}
+                            <li class="list-group-item">
+                                <a href="?category={{ cat.id }}" class="text-decoration-none">{{ cat.name }}</a>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                        <button type="submit" class="btn btn-primary w-100">Хайх</button>
+                    </form>
+                </div>
+            </div>
+            
+            {% if user.is_authenticated %}
+            <div class="mt-3">
+                <a href="{% url 'destination_create' %}" class="btn btn-success w-100">
+                    <i class="fas fa-plus"></i> Add New Destination
+                </a>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="col-md-9">
+            <div class="row">
+                {% for dest in destinations %}
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        {% if dest.image %}
+                        <img src="{{ dest.image.url }}" class="card-img-top" alt="{{ dest.title }}" style="height: 200px; object-fit: cover;">
+                        {% else %}
+                        <img src="https://via.placeholder.com/400x250" class="card-img-top" alt="no image">
+                        {% endif %}
+                        <div class="card-body">
+                            <h5 class="card-title">{{ dest.title }}</h5>
+                            <p class="text-muted small"><i class="fas fa-map-marker-alt"></i> {{ dest.location }}</p>
+                            <p class="card-text">{{ dest.description|truncatechars:100 }}</p>
+                            <div class="d-flex justify-content-between align-items-center mt-3">
+                                <span class="h5 text-primary mb-0">{{ dest.price }} ₮</span>
+                                <a href="{% url 'destination_detail' dest.pk %}" class="btn btn-outline-primary btn-sm">View Details</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="alert alert-info">No results found.</div>
+                {% endfor %}
+            </div>
+
+            {% if is_paginated %}
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    {% if page_obj.has_previous %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a></li>
+                    {% endif %}
+                    <li class="page-item disabled"><span class="page-link">{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span></li>
+                    {% if page_obj.has_next %}
+                    <li class="page-item"><a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

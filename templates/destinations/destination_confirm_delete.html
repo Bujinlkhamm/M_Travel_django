@@ -1,0 +1,14 @@
+{% extends 'mainpart/base.html' %}
+{% block content %}
+<div class="container mt-5 text-center">
+    <div class="alert alert-danger d-inline-block p-5 shadow">
+        <h3>Are you sure you want to delete "{{ object.title }}"?</h3>
+        <p>This action cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-lg">Yes, delete</button>
+            <a href="{% url 'destination_detail' object.pk %}" class="btn btn-secondary btn-lg">No, go back</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

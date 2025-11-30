@@ -1,0 +1,33 @@
+:root {
+    --primary-green: #4A772F;
+    --accent-beige: #F8F4E6;
+    --text-dark: #333333;
+    --bg-light: #f4f4f4;
+    --border-color: #e0e0e0;
+    --accent-gold: #d4af37;
+}
+
+.bg-primary {
+    background-color: var(--primary-green) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    transition: background-color .3s;
+}
+
+.btn-primary:hover {
+    background-color: #3C6025;
+    border-color: #3C6025;
+}
+
+.text-primary {
+    color: var(--primary-green) !important;
+}
+
+.alert-info {
+    background-color: var(--accent-beige);
+    border-color: #E6E1D5;
+    color: var(--text-dark);
+}

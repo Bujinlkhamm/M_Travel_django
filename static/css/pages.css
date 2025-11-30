@@ -1,0 +1,38 @@
+/* home */
+.feature-grid {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center
+}
+
+.feature-box {
+    padding: 22px;
+    border-radius: 10px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+    background: #fff;
+    transition: all .2s
+}
+
+.feature-box:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .06)
+}
+
+/* detail */
+.detail-info {
+    padding: 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--accent-beige)
+}
+
+/* bookings */
+.booking-item {
+    padding: 14px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 12px;
+    background: #fff
+}

@@ -1,0 +1,50 @@
+{% extends 'mainpart/base.html' %}
+
+{% block title %}Booking Form{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Confirm Booking</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h5><i class="fas fa-map-marker-alt"></i> {{ destination.title }}</h5>
+                        <p class="mb-1">Price per person: <strong>{{ destination.price }} ₮</strong></p>
+                        <p class="mb-0">Duration: {{ destination.duration_days }} days</p>
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Start Date</label>
+                            {{ form.start_date }}
+                            {% if form.start_date.errors %}
+                            <div class="text-danger small">{{ form.start_date.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Number of People</label>
+                            {{ form.number_of_people }}
+                            {% if form.number_of_people.errors %}
+                            <div class="text-danger small">{{ form.number_of_people.errors.0 }}</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success btn-lg">Book Now</button>
+                            <a href="{% url 'destination_detail' destination.pk %}"
+                                class="btn btn-link text-muted mt-2">Go Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
